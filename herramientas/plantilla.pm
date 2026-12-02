@@ -22,7 +22,6 @@ my $V_CSS = huella('assets/css/estilos.css');
 my $V_JS  = huella('assets/js/menu.js');
 my $V_CAL = huella('assets/js/calendario.js');
 my $V_PRIV = huella('assets/js/privados.js');
-my $V_SORP = huella('assets/js/sorpresa.js');
 my $V_ICO = huella('favicon.ico');
 
 # Direccion publica del sitio (enlaces canonicos, Open Graph y sitemap)
@@ -505,16 +504,7 @@ sub calendario {
 </div>
 </section>
 <script type="application/json" id="actividades">$actividades</script>
-<script src="${p}assets/js/calendario.js$V_CAL" defer></script>) . sorpresa($p);
-}
-
-# Easter egg del calendario: al escribir «guardia4» la pagina se reemplaza por una cuenta
-# regresiva al cumpleaños de Nachete (los datos y el codigo estan en sorpresa.js).
-sub sorpresa {
-    my ($p) = @_;
-    return qq(
-<input class="truco" id="truco" type="text" autocomplete="off" aria-hidden="true" tabindex="-1">
-<script src="${p}assets/js/sorpresa.js$V_SORP" defer></script>);
+<script src="${p}assets/js/calendario.js$V_CAL" defer></script>);
 }
 
 # Accesos a las plataformas y documentos de la Academia Nacional de Bomberos
