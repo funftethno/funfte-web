@@ -533,11 +533,16 @@ sub gracias {
 }
 
 # Se inserta en herramientas/contenido/contacto.html donde esta <!--FORMULARIO_CONTACTO-->.
+# Para que el correo diga de donde viene: el asunto lleva «[funfte.cl · Contacto]» y, al enviar,
+# menu.js le suma el nombre de quien escribe (data-asunto); los campos «Formulario» y «Enviado
+# desde» (la direccion real de la pagina, que muestra si viene de una vista previa) van en la tabla.
 my $CONTACTO_CC = 'correo@funfte.cl';
 
 sub formulario_contacto {
     return qq(<form class="formulario" action="https://formsubmit.co/$FORMULARIOS_PARA" method="POST" data-envio>
-<input type="hidden" name="_subject" value="Nuevo mensaje desde funfte.cl">
+<input type="hidden" name="_subject" value="[funfte.cl · Contacto] Nuevo mensaje" data-asunto="[funfte.cl · Contacto] Mensaje de ">
+<input type="hidden" name="Formulario" value="Contacto (funfte.cl/contacto/)">
+<input type="hidden" name="Enviado desde" value="${SITIO}contacto/" data-pagina>
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_cc" value="$CONTACTO_CC">
 <input type="hidden" name="_template" value="table">

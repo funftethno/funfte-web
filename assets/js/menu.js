@@ -25,6 +25,11 @@ document.addEventListener('DOMContentLoaded', function () {
   // en 25 s, se envia de la forma normal. El evento submit solo llega si los campos son validos.
   document.querySelectorAll('form[data-envio]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
+      // asunto con el nombre de quien escribe y la direccion real desde donde se envia
+      var asunto = form.querySelector('[data-asunto]'), nombre = form.querySelector('input[name="Nombre"]');
+      if (asunto && nombre && nombre.value.trim()) asunto.value = asunto.dataset.asunto + nombre.value.trim();
+      var pagina = form.querySelector('[data-pagina]');
+      if (pagina) pagina.value = location.href;
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
       var boton = form.querySelector('button[type="submit"]');
