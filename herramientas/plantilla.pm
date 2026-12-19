@@ -74,6 +74,7 @@ my %DESCRIPCIONES = (
     s150          => 'Renault Camiva S-150 «El Guayo», 1999: fotografía del material mayor histórico de la Quinta Compañía de Bomberos de Talcahuano.',
     capacitaciones => 'Capacitación y perfeccionamiento continuo en la Quinta Compañía de Bomberos de Talcahuano: Bombero I y II (NFPA 1001), PHTLS y formación internacional de sus voluntarios.',
     cooperador    => 'Hazte socio cooperador de la Quinta Compañía de Bomberos de Talcahuano: con tu aporte mensual ayudas a mantener sus máquinas, equipos y capacitación.',
+    holmatro      => 'Holmatro Rescue Xperience Talcahuano 2027: jornada internacional de rescate técnico del 15 al 17 de enero de 2027. Concurso por un cupo y bases oficiales.',
     contacto      => 'Contacto de la Quinta Compañía de Bomberos de Talcahuano: Río Maule 5383, Villa Independencia. Correo, formulario de contacto y mapa.',
     error404      => 'La página que buscas no existe o cambió de dirección.',
 );
@@ -131,6 +132,7 @@ sub rutas_paginas {
         b110          => ['material-mayor/renault-camiva-b-110-1994/', 'Renault Camiva B-110 «Lustrín», 1994', 'La Quinta'],
         s150          => ['material-mayor/renault-camiva-s-150-1999/', 'Renault Camiva S-150 «El Guayo», 1999', 'La Quinta'],
         cooperador    => ['socio-cooperador/',         'Hazte socio cooperador', ''],
+        holmatro      => ['holmatro-rescue-xperience/', 'Holmatro Rescue Xperience Talcahuano 2027', ''],
         contacto      => ['contacto/',                 'Contacto',            'Contacto'],
     );
     # una ficha por cada quintino historico (ver quintinos())
@@ -449,6 +451,12 @@ qq(<section class="portada">
 </div>
 </section>
 ) . datos_portada($p) . qq(<section class="wrap bloque">
+<a class="aviso-evento" href="${p}holmatro-rescue-xperience/">
+<img src="${p}assets/img/holmatro-rescue-xperience-logo.png" alt="Holmatro Rescue Xperience Talcahuano">
+<span class="aviso-texto"><strong>Concurso: gana un cupo para el Holmatro Rescue Xperience</strong><span>15 al 17 de enero de 2027 en Talcahuano. Participa hasta el 4 de enero.</span><span class="boton">Ver bases y participar</span></span>
+</a>
+</section>
+<section class="wrap bloque">
 <h2 class="titulo-seccion">Tu apoyo hace la diferencia</h2>
 <div class="grilla-tarjetas dos">
 ) . tarjeta($p, 'corazon', 'Hazte socio cooperador', 'Súmate y colabora con la Quinta. Con tu ayuda continuaremos salvando vidas.', $COOPERADORES, 'Inscríbete')
