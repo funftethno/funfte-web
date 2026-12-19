@@ -288,7 +288,7 @@ a:hover { color: var(--rojo-oscuro); }
   align-items: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .7s ease, visibility .7s;
+  transition: opacity .3s ease, visibility .3s;
 }
 .diapo > .wrap { width: 100%; }
 .diapo.activa { opacity: 1; visibility: visible; }

@@ -278,20 +278,20 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-// Carrusel de la portada: cambia de diapositiva cada 7 s; se detiene con el mouse o el foco encima
+// Carrusel de la portada: cambia de diapositiva cada 1 s; se detiene con el mouse o el foco encima
 // y no avanza solo si el usuario pidio menos movimiento.
 document.addEventListener('DOMContentLoaded', function () {
   var carrusel = document.querySelector('.carrusel-portada');
   if (!carrusel) return;
   var diapos = carrusel.querySelectorAll('.diapo');
   var puntos = carrusel.querySelectorAll('.puntos-carrusel button');
-  var actual = 0, pausado = false;
+  var actual = 0, pausado = false, manual = false;   // manual: la persona ya eligio diapositiva, no avanza mas solo
   function mostrar(i) {
     actual = (i + diapos.length) % diapos.length;
     diapos.forEach(function (d, j) { d.classList.toggle('activa', j === actual); });
     puntos.forEach(function (b, j) { b.setAttribute('aria-current', j === actual ? 'true' : 'false'); });
   }
-  puntos.forEach(function (b, j) { b.addEventListener('click', function () { mostrar(j); }); });
+  puntos.forEach(function (b, j) { b.addEventListener('click', function () { manual = true; mostrar(j); }); });
   carrusel.addEventListener('mouseenter', function () { pausado = true; });
   carrusel.addEventListener('mouseleave', function () { pausado = false; });
   carrusel.addEventListener('focusin', function () { pausado = true; });
@@ -304,11 +304,11 @@ document.addEventListener('DOMContentLoaded', function () {
   carrusel.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { manual = true; mostrar(actual + (dx < 0 ? 1 : -1)); }
     x0 = null; pausado = false;
   });
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(function () { if (!pausado && !document.hidden) mostrar(actual + 1); }, 7000);
+  setInterval(function () { if (!pausado && !manual && !document.hidden) mostrar(actual + 1); }, 1000);
 });
 
 // Al volver desde la ficha de una unidad (material-mayor/#bx-5), centrar la tarjeta de esa unidad
