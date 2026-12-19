@@ -299,3 +299,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function () { if (!pausado && !document.hidden) mostrar(actual + 1); }, 7000);
 });
+
+// Al volver desde la ficha de una unidad (material-mayor/#bx-5), centrar la tarjeta de esa unidad
+window.addEventListener('load', function () {
+  var id = decodeURIComponent(location.hash.slice(1));
+  var tarjeta = id && document.getElementById(id);
+  if (tarjeta && tarjeta.classList.contains('tarjeta-maquina') && !tarjeta.closest('.carrusel-pista')) {
+    tarjeta.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+});

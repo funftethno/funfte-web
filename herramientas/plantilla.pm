@@ -691,7 +691,8 @@ sub tarjeta_maquina {
     my ($resumen) = $html =~ m{<p>(.*?)</p>}s;
     $resumen =~ s/<[^>]+>//g;
     my $marca = $actual ? q( actual" aria-current="page) : '';
-    return qq(<a class="tarjeta-maquina $u->{grupo}$marca" href="$p$rutas{$u->{clave}}{ruta}"><span class="foto">) . apodo($u)
+    my ($ancla) = $rutas{$u->{clave}}{ruta} =~ m{([^/]+)/$};   # id para volver desde la ficha (material-mayor/#bx-5)
+    return qq(<a class="tarjeta-maquina $u->{grupo}$marca" id="$ancla" href="$p$rutas{$u->{clave}}{ruta}"><span class="foto">) . apodo($u)
         . qq(<img src="${p}assets/img/$foto" alt="" loading="lazy"></span><span class="cuerpo">)
         . qq(<span class="titulo"><strong) . ($u->{nombre} =~ /^\S{1,6}$/ ? q( class="codigo") : q()) . qq(>$u->{nombre}</strong><span class="tipo">$u->{tipo}</span></span>)
         . qq(<span class="resumen">$resumen</span>) . datos_unidad($u, 'Marca', 'Modelo', 'Año') . '</span></a>';
@@ -975,7 +976,9 @@ sub pagina {
     my $es_inicio = $a{clave} eq 'inicio';
     my $titulo = $es_inicio ? "$NOMBRE | Fünfte Deutsche Feuerwehrkompanie" : "$a{titulo} | $NOMBRE";
     my $cabecera = qq(<section class="cabecera-pagina"><div class="wrap">)
-        . ($a{seccion} && $a{seccion} ne $a{titulo} ? qq(<p class="antetitulo">$a{seccion}</p>) : '')
+        # en la ficha de una unidad, el antetitulo es un enlace de vuelta a Material Mayor
+        . ($a{ruta} =~ m{^material-mayor/([^/]+)/} ? qq(<p class="antetitulo"><a class="volver" href="${p}material-mayor/#$1">← Material Mayor</a></p>)
+           : $a{seccion} && $a{seccion} ne $a{titulo} ? qq(<p class="antetitulo">$a{seccion}</p>) : '')
         . qq(<h1>$a{titulo}</h1></div></section>\n);
     my $cuerpo = $es_inicio                 ? inicio($p)
                : $a{clave} eq 'acceso'      ? $cabecera . acceso_personal($p)
