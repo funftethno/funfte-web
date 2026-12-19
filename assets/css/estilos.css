@@ -1418,3 +1418,4 @@ body:has(.visor[open]) { overflow: hidden; }
 /* Ficha de unidad: enlace de vuelta a Material Mayor sobre el titulo */
 .cabecera-pagina .volver { color: inherit; text-decoration: none; }
 .cabecera-pagina .volver:hover, .cabecera-pagina .volver:focus-visible { text-decoration: underline; }
+.carrusel-portada { touch-action: pan-y; }   /* el gesto horizontal lo maneja el carrusel; el vertical sigue bajando la pagina */

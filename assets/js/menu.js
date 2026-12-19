@@ -296,6 +296,17 @@ document.addEventListener('DOMContentLoaded', function () {
   carrusel.addEventListener('mouseleave', function () { pausado = false; });
   carrusel.addEventListener('focusin', function () { pausado = true; });
   carrusel.addEventListener('focusout', function () { pausado = false; });
+  // en celular se desliza con el dedo: hacia la izquierda avanza, hacia la derecha retrocede
+  var x0 = null, y0 = 0;
+  carrusel.addEventListener('touchstart', function (e) {
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; pausado = true;
+  }, { passive: true });
+  carrusel.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1));
+    x0 = null; pausado = false;
+  });
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function () { if (!pausado && !document.hidden) mostrar(actual + 1); }, 7000);
 });
