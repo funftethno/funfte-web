@@ -464,12 +464,6 @@ qq(<section class="portada carrusel-portada" aria-roledescription="carrusel" ari
 <div class="puntos-carrusel"><button type="button" aria-controls="diapo-1" aria-label="Ver diapositiva 1" aria-current="true"></button><button type="button" aria-controls="diapo-2" aria-label="Ver diapositiva 2"></button></div>
 </section>
 ) . datos_portada($p) . qq(<section class="wrap bloque">
-<a class="aviso-evento" href="${p}holmatro-rescue-xperience/">
-<img src="${p}assets/img/holmatro-rescue-xperience-logo.png" alt="Holmatro Rescue Xperience Talcahuano">
-<span class="aviso-texto"><strong>Concurso: gana un cupo para el Holmatro Rescue Xperience</strong><span>15 al 17 de enero de 2027 en Talcahuano. Participa hasta el 4 de enero.</span><span class="boton">Ver bases y participar</span></span>
-</a>
-</section>
-<section class="wrap bloque">
 <h2 class="titulo-seccion">Tu apoyo hace la diferencia</h2>
 <div class="grilla-tarjetas dos">
 ) . tarjeta($p, 'corazon', 'Hazte socio cooperador', 'Súmate y colabora con la Quinta. Con tu ayuda continuaremos salvando vidas.', $COOPERADORES, 'Inscríbete')
