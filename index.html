@@ -22,8 +22,8 @@
 <link rel="icon" href="favicon.ico?v=ced1385c">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icono-192.png">
 <link rel="apple-touch-icon" href="assets/img/icono-180.png">
-<link rel="stylesheet" href="assets/css/estilos.css?v=c6fb2d6a">
-<script src="assets/js/menu.js?v=3bd2a44e" defer></script>
+<link rel="stylesheet" href="assets/css/estilos.css?v=03a5224b">
+<script src="assets/js/menu.js?v=4a191aaf" defer></script>
 </head>
 <body>
 <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -55,7 +55,8 @@
 </div>
 </header>
 <main id="principal">
-<section class="portada">
+<section class="portada carrusel-portada" aria-roledescription="carrusel" aria-label="Destacados">
+<div class="diapo activa" id="diapo-1" aria-roledescription="diapositiva" aria-label="1 de 2">
 <picture class="portada-foto"><source media="(max-width: 600px)" srcset="assets/img/portada-compania-2026-celular-b.jpg"><img src="assets/img/portada-compania-2026-escritorio-b.jpg" width="2400" height="1080" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <p class="antetitulo">Fünfte Deutsche Feuerwehrkompanie Talcahuano</p>
@@ -63,6 +64,18 @@
 <p class="bajada">Fundada el 29 de enero de 1908. Especialidad en agua y rescate técnico al servicio de Talcahuano.</p>
 <div class="acciones"><a class="boton" href="la-quinta/">Conoce la Quinta</a><a class="boton secundario" href="https://www.instagram.com/funftetalcahuano/" target="_blank" rel="noopener">Síguenos en Instagram</a></div>
 </div>
+</div>
+<div class="diapo diapo-evento" id="diapo-2" aria-roledescription="diapositiva" aria-label="2 de 2">
+<picture class="portada-foto"><source media="(max-width: 600px)" srcset="assets/img/portada-holmatro-celular.jpg"><img src="assets/img/portada-holmatro-escritorio.jpg" width="1448" height="634" alt="" loading="lazy"></picture>
+<div class="wrap">
+<img class="portada-logo-evento" src="assets/img/holmatro-rescue-xperience-logo.png" alt="Holmatro Rescue Xperience Talcahuano" width="800" height="534" loading="lazy">
+<p class="antetitulo">Jornada internacional de rescate técnico</p>
+<p class="titulo-evento">15, 16 y 17 de enero de 2027</p>
+<p class="bajada">Concurso: gana un cupo para participar. Inscríbete hasta el 4 de enero.</p>
+<div class="acciones"><a class="boton evento" href="holmatro-rescue-xperience/">Ver bases y participar</a></div>
+</div>
+</div>
+<div class="puntos-carrusel"><button type="button" aria-controls="diapo-1" aria-label="Ver diapositiva 1" aria-current="true"></button><button type="button" aria-controls="diapo-2" aria-label="Ver diapositiva 2"></button></div>
 </section>
 <section class="datos-portada" aria-label="La Quinta en cifras">
 <ul class="wrap">
@@ -74,7 +87,7 @@
 </section>
 <section class="wrap bloque">
 <a class="aviso-evento" href="holmatro-rescue-xperience/">
-<img src="assets/img/holmatro-rescue-xperience-logo.png" width="745" height="400" alt="Holmatro Rescue Xperience Talcahuano">
+<img src="assets/img/holmatro-rescue-xperience-logo.png" width="800" height="534" alt="Holmatro Rescue Xperience Talcahuano">
 <span class="aviso-texto"><strong>Concurso: gana un cupo para el Holmatro Rescue Xperience</strong><span>15 al 17 de enero de 2027 en Talcahuano. Participa hasta el 4 de enero.</span><span class="boton">Ver bases y participar</span></span>
 </a>
 </section>

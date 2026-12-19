@@ -276,9 +276,22 @@ a:hover { color: var(--rojo-oscuro); }
   position: relative;
   color: #fff;
   background: var(--carbon);
+  display: grid;
+}
+/* Carrusel de portada: las diapositivas se apilan en la misma celda y se cruzan con un fundido */
+.diapo {
+  grid-area: 1 / 1;
+  position: relative;
   padding: 64px 0 72px;
   isolation: isolate;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease, visibility .7s;
 }
+.diapo > .wrap { width: 100%; }
+.diapo.activa { opacity: 1; visibility: visible; }
 .portada-foto img {
   position: absolute;
   inset: 0;
@@ -287,7 +300,7 @@ a:hover { color: var(--rojo-oscuro); }
   height: 100%;
   object-fit: cover;
 }
-.portada::before {
+.diapo::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -323,7 +336,7 @@ a:hover { color: var(--rojo-oscuro); }
    se vea la compañía completa, con sus máquinas detrás. */
 @media (min-width: 900px) {
   .portada-foto img { object-position: center 80%; }
-  .portada::before {
+  .diapo::before {
     background: linear-gradient(90deg, rgba(20,20,24,.85) 0%, rgba(20,20,24,.6) 45%, rgba(20,20,24,.25) 75%);
   }
   .portada .wrap { text-align: left; }
@@ -488,7 +501,7 @@ a.saludo:hover { border-color: var(--dorado); }
 @media (max-width: 560px) {
   .boton-acceso { padding: 8px 12px; font-size: .82rem; }
   .grilla-tarjetas, .grilla-tarjetas.tres, .grilla-tarjetas.dos { grid-template-columns: 1fr; }
-  .portada { padding: 48px 0 56px; }
+  .diapo { padding: 48px 0 64px; }
 }
 
 /* ---------- Paginas interiores ---------- */
@@ -1391,3 +1404,14 @@ body:has(.visor[open]) { overflow: hidden; }
 .contenido .evento-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 @media (max-width: 700px) { .contenido .evento-cabecera { flex-direction: column; text-align: center; } .contenido .evento-logo { width: 220px; } }
 .contenido .evento-acciones .boton.secundario { color: var(--carbon); border-color: var(--carbon); background: transparent; }
+.boton.evento { background: #EB5A0C; border-color: #EB5A0C; color: #fff; }
+.boton.evento:hover { background: #c94a08; border-color: #c94a08; }
+.portada-logo-evento { display: block; width: min(300px, 70vw); height: auto; margin: 0 auto 14px; }
+.titulo-evento { font-family: var(--fuente-titulos); font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.2; margin: 0 0 10px; }
+.diapo-evento .antetitulo { color: #F7A06A; }
+@media (min-width: 900px) { .portada-logo-evento { margin-left: 0; width: 230px; } }
+.puntos-carrusel { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 10px; z-index: 2; }
+.puntos-carrusel button { width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: transparent; cursor: pointer; opacity: .8; }
+.puntos-carrusel button[aria-current="true"] { background: #fff; opacity: 1; }
+.puntos-carrusel button:focus-visible { outline: 2px solid #EB5A0C; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .diapo { transition: none; } }

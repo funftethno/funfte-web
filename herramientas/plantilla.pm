@@ -441,7 +441,8 @@ sub inicio {
     my ($portada, $portada_celular) = ('portada-compania-2026-escritorio-b.jpg', 'portada-compania-2026-celular-b.jpg');
     my $escudo  = 'aguila-quinta.png';
     return
-qq(<section class="portada">
+qq(<section class="portada carrusel-portada" aria-roledescription="carrusel" aria-label="Destacados">
+<div class="diapo activa" id="diapo-1" aria-roledescription="diapositiva" aria-label="1 de 2">
 <picture class="portada-foto"><source media="(max-width: 600px)" srcset="${p}assets/img/$portada_celular"><img src="${p}assets/img/$portada" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <p class="antetitulo">Fünfte Deutsche Feuerwehrkompanie Talcahuano</p>
@@ -449,6 +450,18 @@ qq(<section class="portada">
 <p class="bajada">Fundada el 29 de enero de 1908. Especialidad en agua y rescate técnico al servicio de Talcahuano.</p>
 <div class="acciones"><a class="boton" href="${p}la-quinta/">Conoce la Quinta</a><a class="boton secundario" href="$REDES[0][1]" target="_blank" rel="noopener">Síguenos en Instagram</a></div>
 </div>
+</div>
+<div class="diapo diapo-evento" id="diapo-2" aria-roledescription="diapositiva" aria-label="2 de 2">
+<picture class="portada-foto"><source media="(max-width: 600px)" srcset="${p}assets/img/portada-holmatro-celular.jpg"><img src="${p}assets/img/portada-holmatro-escritorio.jpg" alt="" loading="lazy"></picture>
+<div class="wrap">
+<img class="portada-logo-evento" src="${p}assets/img/holmatro-rescue-xperience-logo.png" alt="Holmatro Rescue Xperience Talcahuano" width="800" height="534" loading="lazy">
+<p class="antetitulo">Jornada internacional de rescate técnico</p>
+<p class="titulo-evento">15, 16 y 17 de enero de 2027</p>
+<p class="bajada">Concurso: gana un cupo para participar. Inscríbete hasta el 4 de enero.</p>
+<div class="acciones"><a class="boton evento" href="${p}holmatro-rescue-xperience/">Ver bases y participar</a></div>
+</div>
+</div>
+<div class="puntos-carrusel"><button type="button" aria-controls="diapo-1" aria-label="Ver diapositiva 1" aria-current="true"></button><button type="button" aria-controls="diapo-2" aria-label="Ver diapositiva 2"></button></div>
 </section>
 ) . datos_portada($p) . qq(<section class="wrap bloque">
 <a class="aviso-evento" href="${p}holmatro-rescue-xperience/">

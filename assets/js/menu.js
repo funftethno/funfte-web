@@ -277,3 +277,25 @@ document.addEventListener('DOMContentLoaded', function () {
     lateral.scrollLeft = actual.offsetLeft - (lateral.clientWidth - actual.offsetWidth) / 2;
   }
 });
+
+// Carrusel de la portada: cambia de diapositiva cada 7 s; se detiene con el mouse o el foco encima
+// y no avanza solo si el usuario pidio menos movimiento.
+document.addEventListener('DOMContentLoaded', function () {
+  var carrusel = document.querySelector('.carrusel-portada');
+  if (!carrusel) return;
+  var diapos = carrusel.querySelectorAll('.diapo');
+  var puntos = carrusel.querySelectorAll('.puntos-carrusel button');
+  var actual = 0, pausado = false;
+  function mostrar(i) {
+    actual = (i + diapos.length) % diapos.length;
+    diapos.forEach(function (d, j) { d.classList.toggle('activa', j === actual); });
+    puntos.forEach(function (b, j) { b.setAttribute('aria-current', j === actual ? 'true' : 'false'); });
+  }
+  puntos.forEach(function (b, j) { b.addEventListener('click', function () { mostrar(j); }); });
+  carrusel.addEventListener('mouseenter', function () { pausado = true; });
+  carrusel.addEventListener('mouseleave', function () { pausado = false; });
+  carrusel.addEventListener('focusin', function () { pausado = true; });
+  carrusel.addEventListener('focusout', function () { pausado = false; });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function () { if (!pausado && !document.hidden) mostrar(actual + 1); }, 7000);
+});
