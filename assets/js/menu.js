@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-// Carrusel de la portada: cambia de diapositiva cada 1 s; se detiene con el mouse o el foco encima
+// Carrusel de la portada: cambia de diapositiva cada 2 s; se detiene con el mouse o el foco encima
 // y no avanza solo si el usuario pidio menos movimiento.
 document.addEventListener('DOMContentLoaded', function () {
   var carrusel = document.querySelector('.carrusel-portada');
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function () {
     x0 = null; pausado = false;
   });
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(function () { if (!pausado && !manual && !document.hidden) mostrar(actual + 1); }, 1000);
+  setInterval(function () { if (!pausado && !manual && !document.hidden) mostrar(actual + 1); }, 2000);
 });
 
 // Al volver desde la ficha de una unidad (material-mayor/#bx-5), centrar la tarjeta de esa unidad
