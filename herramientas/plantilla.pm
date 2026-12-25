@@ -74,7 +74,7 @@ my %DESCRIPCIONES = (
     s150          => 'Renault Camiva S-150 «El Guayo», 1999: fotografía del material mayor histórico de la Quinta Compañía de Bomberos de Talcahuano.',
     capacitaciones => 'Capacitación y perfeccionamiento continuo en la Quinta Compañía de Bomberos de Talcahuano: Bombero I y II (NFPA 1001), PHTLS y formación internacional de sus voluntarios.',
     cooperador    => 'Hazte socio cooperador de la Quinta Compañía de Bomberos de Talcahuano: con tu aporte mensual ayudas a mantener sus máquinas, equipos y capacitación.',
-    holmatro      => 'Holmatro Rescue Xperience Talcahuano 2027: jornada internacional de rescate técnico del 15 al 17 de enero de 2027. Concurso por un cupo y bases oficiales.',
+    holmatro      => 'Holmatro Rescue Xperience Talcahuano 2027: jornada internacional de rescate técnico del 15 al 17 de enero de 2027. Concurso por dos cupos y bases oficiales.',
     contacto      => 'Contacto de la Quinta Compañía de Bomberos de Talcahuano: Río Maule 5383, Villa Independencia. Correo, formulario de contacto y mapa.',
     error404      => 'La página que buscas no existe o cambió de dirección.',
 );
@@ -448,7 +448,7 @@ qq(<section class="portada carrusel-portada" aria-roledescription="carrusel" ari
 <img class="portada-logo-evento" src="${p}assets/img/holmatro-rescue-xperience-logo.png" alt="Holmatro Rescue Xperience Talcahuano" width="800" height="534">
 <p class="antetitulo">Jornada internacional de rescate técnico</p>
 <p class="titulo-evento">15, 16 y 17 de enero de 2027</p>
-<p class="bajada">Concurso: gana un cupo para participar. Inscríbete hasta el 4 de enero.</p>
+<p class="bajada">Concurso: gana uno de los 2 cupos para participar. Tienes hasta el 3 de enero a las 20:00.</p>
 <div class="acciones"><a class="boton evento" href="${p}holmatro-rescue-xperience/">Ver bases y participar</a></div>
 </div>
 </div>
